@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "data:transform": "npx tsx data/scripts/transform.ts",
-    "data:validate": "npx tsx data/scripts/validate.ts",
-    "data:graph": "npx tsx data/scripts/export-graph.ts",
-    "export:svg": "npx tsx src/export/svg.ts",
-    "export:pdf": "npx tsx src/export/pdf.ts"
+    "build": "vite build && node --import tsx src/export/html.ts",
+    "data:transform": "node --import tsx data/scripts/transform.ts",
+    "data:validate": "node --import tsx data/scripts/validate.ts",
+    "data:graph": "node --import tsx data/scripts/export-graph.ts",
+    "export:svg": "node --import tsx src/export/svg.ts",
+    "export:pdf": "node --import tsx src/export/pdf.ts",
+    "test": "tsc --noEmit && npm run data:validate && node --import tsx --test tests/*.test.ts"
   },
   "repository": {
     "type": "git",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",
+    "@types/node": "^22.20.7",
     "playwright": "^1.58.2",
     "tsx": "^4.21.0"
   }
