@@ -1,60 +1,82 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mexico Trade Metro Map / Mapa de comercio de México</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-    <title>
-      Mapa Metropolitano de Comercio de México | Mexico Trade Metro Map
-    </title>
-    <style>
-      *,
-      *::before,
-      *::after {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family:
-          "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
-        background: #FAF8F5;
-        color: #1a1a1a;
-      }
-      #map {
-        width: 100%;
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 1rem;
-      }
-    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Courier+Prime:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/interactive/map.css" />
   </head>
   <body>
-    <div id="map"></div>
-    <aside id="glossary" style="max-width:1400px;margin:1rem auto;padding:0 1rem">
-      <details>
-        <summary style="font-size:13px;color:#666;cursor:pointer">
-          Glosario / Glossary
-        </summary>
-        <dl style="font-size:12px;color:#555;columns:2;column-gap:2rem;margin-top:0.5rem;line-height:1.6">
-          <dt style="font-weight:bold">TEU</dt>
-          <dd style="margin:0 0 0.5rem">Twenty-foot Equivalent Unit — standard measure of container volume</dd>
-          <dt style="font-weight:bold">Maquiladora</dt>
-          <dd style="margin:0 0 0.5rem">Export-oriented factory operating under special customs rules near the US-Mexico border</dd>
-          <dt style="font-weight:bold">Intermodal</dt>
-          <dd style="margin:0 0 0.5rem">Freight transport using multiple modes (truck + rail) with standardized containers</dd>
-          <dt style="font-weight:bold">Breakbulk</dt>
-          <dd style="margin:0 0 0.5rem">Non-containerized cargo loaded individually (vehicles, machinery, steel)</dd>
-          <dt style="font-weight:bold">Nearshoring</dt>
-          <dd style="margin:0 0 0.5rem">Relocating manufacturing to a nearby country (e.g., from China to Mexico)</dd>
-          <dt style="font-weight:bold">USMCA</dt>
-          <dd style="margin:0 0 0.5rem">United States–Mexico–Canada Agreement (replaced NAFTA in 2020)</dd>
-        </dl>
-      </details>
-    </aside>
+    <div class="map-app">
+      <!-- Floating Navigation Bar -->
+      <header class="top-nav">
+        <div class="nav-left">
+          <h1 class="brand-title" id="ui-brand-title">Mexico Trade Metro Map</h1>
+          <span class="nav-stats" id="ui-nav-stats"></span>
+        </div>
+        <div class="nav-right">
+          <button class="nav-btn" id="btn-reset" type="button">Reset View</button>
+          <button class="lang-switch" id="btn-lang" type="button" aria-label="Switch language">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              ></path>
+            </svg>
+            <span class="lang-tag" id="ui-lang-tag">ESPAÑOL</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Full-Bleed Interactive SVG Schematic -->
+      <main class="map-viewport">
+        <svg
+          class="metro-svg"
+          id="metro-svg"
+          role="group"
+          aria-label="Interactive schematic metro map of Mexican freight corridors"
+        ></svg>
+        <div class="zoom-controls">
+          <button type="button" class="lang-switch" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" class="lang-switch" id="zoom-in" aria-label="Zoom in">+</button>
+        </div>
+      </main>
+
+      <!-- Floating Route Key Panel -->
+      <aside class="route-key-panel" aria-label="Route Key">
+        <div class="panel-header">
+          <span class="panel-title" id="ui-key-title"></span>
+        </div>
+        <div class="filter-row" id="filter-row">
+          <button class="filter-btn is-active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="land" type="button">Land</button>
+          <button class="filter-btn" data-filter="maritime" type="button">Maritime</button>
+          <button class="filter-btn" data-filter="planned" type="button">Planned</button>
+        </div>
+        <div class="route-list" id="route-list"></div>
+      </aside>
+
+      <!-- Floating Detail Panel -->
+      <section class="detail-panel" id="detail-panel" aria-live="polite">
+        <!-- Populated dynamically -->
+      </section>
+    </div>
+
     <script type="module" src="/src/interactive/app.ts"></script>
   </body>
 </html>

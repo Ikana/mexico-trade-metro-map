@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1018" viewBox="0 0 1440 1018" font-family="Arimo, Arial, sans-serif" fill="#080808">
+  <title>Mapa de comercio de México / Mexico Trade Metro Map</title>
+  <rect width="100%" height="100%" fill="#f4f4f4"/>
+  <rect x="28" y="20" width="1384" height="50" rx="12" fill="white" stroke="black"/>
+  <text x="52" y="52" font-size="20" font-weight="700">Mapa de comercio de México / Mexico Trade Metro Map</text>
+  <text x="1388" y="51" text-anchor="end" font-family="Courier Prime, monospace" font-size="15">2025 US–MX · $872.8B · 73.6% Camión / Truck · 10.9% Tren / Rail</text>
+  <g transform="translate(0 68)"><g id="network" font-weight="700" fill="#080808">
+    <text x="620" y="40" class="geo-label" font-size="15" fill="#b0b0b0" letter-spacing="2" text-anchor="middle">EE. UU.</text><text x="275" y="230" class="geo-label" font-size="15" fill="#b0b0b0" letter-spacing="2" text-anchor="middle">PACÍFICO</text><text x="1165" y="375" class="geo-label" font-size="15" fill="#b0b0b0" letter-spacing="2" text-anchor="middle">GOLFO DE MÉXICO</text><text x="1270" y="425" class="geo-label" font-size="15" fill="#b0b0b0" letter-spacing="2" text-anchor="middle">CARIBE</text>
+    <g id="routes-layer" fill="none" stroke-linecap="round" stroke-linejoin="round"><g data-route="linea-roja" aria-label="Roja / Eje TLCAN" class="track">
+      <path class="route-path" d="M820 90 L820 200 L820 265 L820 340 L820 415 L820 500" stroke="#d40000" stroke-width="6"/>
+    </g><g data-route="linea-azul" aria-label="Azul / Expreso Bajío" class="track">
+      <path class="route-path" d="M560 415 L640 415 L700 415 L755 415 L820 415 L718.51 313.51 A12 12 0 0 0 710.03 310 L640 310" stroke="#0877c4" stroke-width="5"/>
+    </g><g data-route="linea-verde" aria-label="Verde / Puerta del Pacífico" class="track">
+      <path class="route-path" d="M820 500 L649.97 500 A12 12 0 0 1 641.49 496.49 L560 415 L470 505 L560 595" stroke="#008750" stroke-width="6"/>
+    </g><g data-route="linea-amarilla" aria-label="Amarilla / Corredor del Golfo" class="track">
+      <path class="route-path" d="M820 200 L845.03 200 A12 12 0 0 0 853.51 196.49 L910 140 L970 200 L970 310" stroke="#f8d400" stroke-width="5"/>
+    </g><g data-route="linea-morada" aria-label="Morada / Interoceánico" class="track">
+      <path class="route-path" d="M955 500 L955 535.03 A12 12 0 0 0 958.51 543.51 L1010 595 L1010 605.03 A12 12 0 0 1 1006.49 613.51 L950 670" stroke="#910095" stroke-width="4"/>
+    </g><g data-route="linea-naranja" aria-label="Naranja / Frontera Occidental" class="track">
+      <path class="route-path" d="M140 160 L140 90 L205 90 L270 90 L360 90 L556.49 286.49 A12 12 0 0 1 560 294.97 L560 415" stroke="#f28b22" stroke-width="5"/>
+    </g><g data-route="linea-blanca" aria-label="Blanca / Corredor El Paso" class="track">
+      <path class="route-casing" d="M520 80 L520 180 L520 185.03 A12 12 0 0 0 523.51 193.51 L640 310" stroke="#333" stroke-width="9"/>
+      <path class="route-path" d="M520 80 L520 180 L520 185.03 A12 12 0 0 0 523.51 193.51 L640 310" stroke="#ffffff" stroke-width="6"/>
+    </g><g data-route="linea-cafe" aria-label="Café / Eje Central" class="track">
+      <path class="route-path" d="M820 500 L750 570 L860 570 L880.03 570 A12 12 0 0 0 888.51 566.49 L955 500" stroke="#75452b" stroke-width="6"/>
+    </g><g data-route="corredor-verde" aria-label="Corredor Verde (Planeado)" class="track">
+      <path class="route-path" d="M820 200 L828.49 191.51 A12 12 0 0 0 832 183.03 L832 106.97 A12 12 0 0 0 828.49 98.49 L820 90" stroke="#a8a8a8" stroke-width="4" stroke-dasharray="8 6"/>
+    </g><g data-route="pacific-asia-express" aria-label="Pacífico–Asia" class="track">
+      <path class="route-path" d="M140 160 L140 205.03 A12 12 0 0 0 143.51 213.51 L236.49 306.49 A12 12 0 0 0 244.97 310 L340.03 310 A12 12 0 0 1 348.51 313.51 L466.49 431.49 A12 12 0 0 1 470 439.97 L470 505 L470 520.03 A12 12 0 0 0 473.51 528.51 L536.49 591.49 A12 12 0 0 0 544.97 595 L560 595 L528.51 626.49 A12 12 0 0 1 520.03 630 L504.97 630 A12 12 0 0 1 496.49 626.49 L433.51 563.51 A12 12 0 0 1 430 555.03 L430 444.97 A12 12 0 0 0 426.49 436.49 L343.51 353.51 A12 12 0 0 0 335.03 350 L95 350" stroke="#0877c4" stroke-width="3.5" stroke-dasharray="8 6"/>
+    </g><g data-route="transpacific-gateway" aria-label="Transpacífica" class="track">
+      <path class="route-path" d="M560 595 L560 579.97 A12 12 0 0 0 556.49 571.49 L493.51 508.51 A12 12 0 0 0 485.03 505 L470 505 L453.51 488.51 A12 12 0 0 1 450 480.03 L450 444.97 A12 12 0 0 0 446.49 436.49 L343.51 333.51 A12 12 0 0 0 335.03 330 L119.97 330 A12 12 0 0 0 111.49 333.51 L95 350" stroke="#008750" stroke-width="3.5" stroke-dasharray="8 6"/>
+    </g><g data-route="gulf-europe" aria-label="Golfo–Europa" class="track">
+      <path class="route-path" d="M955 500 L976.49 478.51 A12 12 0 0 0 980 470.03 L980 324.97 A12 12 0 0 0 976.49 316.49 L970 310 L1290 310" stroke="#75452b" stroke-width="3.5" stroke-dasharray="8 6"/>
+    </g><g data-route="gulf-us-east" aria-label="Golfo–EEUU" class="track">
+      <path class="route-path" d="M1010 595 L1010 512 A12 12 0 0 0 998 500 L955 500 L955 329.97 A12 12 0 0 1 958.51 321.49 L970 310 L1066.49 213.51 A12 12 0 0 1 1074.97 210 L1240 210" stroke="#910095" stroke-width="3.5" stroke-dasharray="8 6"/>
+    </g></g>
+    <g id="stations-layer"><g class="station-group" data-station="laredo-nuevo-laredo"  aria-label="Laredo / Nuevo Laredo">
+      <circle class="station-dot" cx="820" cy="90" r="11" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="839" y="95" text-anchor="start" font-size="16">Nuevo Laredo</text>
+    </g><g class="station-group" data-station="cdmx"  aria-label="Ciudad de México">
+      <circle class="station-dot" cx="820" cy="500" r="11" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="839" y="505" text-anchor="start" font-size="16">CDMX</text>
+    </g><g class="station-group" data-station="monterrey"  aria-label="Monterrey">
+      <circle class="station-dot" cx="820" cy="200" r="11" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="801" y="205" text-anchor="end" font-size="16">Monterrey</text>
+    </g><g class="station-group" data-station="el-paso-juarez"  aria-label="El Paso / Cd. Juárez">
+      <circle class="station-dot" cx="520" cy="80" r="8" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="536" y="85" text-anchor="start" font-size="14">Ciudad Juárez</text>
+    </g><g class="station-group" data-station="guadalajara"  aria-label="Guadalajara">
+      <circle class="station-dot" cx="560" cy="415" r="8" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="544" y="407" text-anchor="end" font-size="16">Guadalajara</text>
+    </g><g class="station-group" data-station="queretaro"  aria-label="Querétaro">
+      <circle class="station-dot" cx="820" cy="415" r="8" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="836" y="406" text-anchor="start" font-size="16">Querétaro</text>
+    </g><g class="station-group" data-station="manzanillo"  aria-label="Manzanillo">
+      <circle class="station-dot" cx="470" cy="505" r="8" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="504" y="497" text-anchor="start" font-size="16">Manzanillo</text>
+    </g><g class="station-group" data-station="matamoros-brownsville"  aria-label="Matamoros / Brownsville">
+      <circle class="station-dot" cx="970" cy="200" r="8" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="986" y="205" text-anchor="start" font-size="14">Matamoros</text>
+    </g><g class="station-group" data-station="saltillo"  aria-label="Saltillo">
+      <circle class="station-dot" cx="820" cy="265" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="806" y="270" text-anchor="end" font-size="14">Saltillo</text>
+    </g><g class="station-group" data-station="san-luis-potosi"  aria-label="San Luis Potosí">
+      <circle class="station-dot" cx="820" cy="340" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="834" y="345" text-anchor="start" font-size="14">San Luis Potosí</text>
+    </g><g class="station-group" data-station="aguascalientes"  aria-label="Aguascalientes">
+      <circle class="station-dot" cx="640" cy="310" r="6" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="640" y="335" text-anchor="middle" font-size="16">Aguascalientes</text>
+    </g><g class="station-group" data-station="leon"  aria-label="León">
+      <circle class="station-dot" cx="640" cy="415" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="640" y="401" text-anchor="middle" font-size="14">León</text>
+    </g><g class="station-group" data-station="celaya"  aria-label="Celaya">
+      <circle class="station-dot" cx="755" cy="415" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="755" y="401" text-anchor="middle" font-size="14">Celaya</text>
+    </g><g class="station-group" data-station="irapuato"  aria-label="Irapuato">
+      <circle class="station-dot" cx="700" cy="415" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="700" y="440" text-anchor="middle" font-size="14">Irapuato</text>
+    </g><g class="station-group" data-station="nogales"  aria-label="Nogales">
+      <circle class="station-dot" cx="360" cy="90" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="369" y="78" text-anchor="start" font-size="14">Nogales</text>
+    </g><g class="station-group" data-station="tijuana"  aria-label="Tijuana">
+      <circle class="station-dot" cx="140" cy="90" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="126" y="95" text-anchor="end" font-size="14">Tijuana</text>
+    </g><g class="station-group" data-station="mexicali"  aria-label="Mexicali">
+      <circle class="station-dot" cx="270" cy="90" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="270" y="76" text-anchor="middle" font-size="14">Mexicali</text>
+    </g><g class="station-group" data-station="tecate"  aria-label="Tecate">
+      <circle class="station-dot" cx="205" cy="90" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="205" y="76" text-anchor="middle" font-size="14">Tecate</text>
+    </g><g class="station-group" data-station="reynosa-mcallen"  aria-label="Reynosa / McAllen">
+      <circle class="station-dot" cx="910" cy="140" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="910" y="126" text-anchor="middle" font-size="14">Reynosa</text>
+    </g><g class="station-group" data-station="puebla"  aria-label="Puebla">
+      <circle class="station-dot" cx="860" cy="570" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="860" y="555" text-anchor="middle" font-size="14">Puebla</text>
+    </g><g class="station-group" data-station="toluca"  aria-label="Toluca">
+      <circle class="station-dot" cx="750" cy="570" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="750" y="595" text-anchor="middle" font-size="14">Toluca</text>
+    </g><g class="station-group" data-station="veracruz"  aria-label="Veracruz">
+      <circle class="station-dot" cx="955" cy="500" r="6" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="938" y="478" text-anchor="end" font-size="16">Veracruz</text>
+    </g><g class="station-group" data-station="coatzacoalcos"  aria-label="Coatzacoalcos">
+      <circle class="station-dot" cx="1010" cy="595" r="6" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="992" y="600" text-anchor="end" font-size="16">Coatzacoalcos</text>
+    </g><g class="station-group" data-station="salina-cruz"  aria-label="Salina Cruz">
+      <circle class="station-dot" cx="950" cy="670" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="936" y="675" text-anchor="end" font-size="14">Salina Cruz</text>
+    </g><g class="station-group" data-station="chihuahua"  aria-label="Chihuahua">
+      <circle class="station-dot" cx="520" cy="180" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="534" y="185" text-anchor="start" font-size="14">Chihuahua</text>
+    </g><g class="station-group" data-station="lazaro-cardenas"  aria-label="Lázaro Cárdenas">
+      <circle class="station-dot" cx="560" cy="595" r="8" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="576" y="600" text-anchor="start" font-size="16">Lázaro Cárdenas</text>
+    </g><g class="station-group" data-station="altamira"  aria-label="Altamira">
+      <circle class="station-dot" cx="970" cy="310" r="6" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="954" y="315" text-anchor="end" font-size="16">Altamira</text>
+    </g><g class="station-group" data-station="ensenada"  aria-label="Ensenada">
+      <circle class="station-dot" cx="140" cy="160" r="6" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="126" y="165" text-anchor="end" font-size="16">Ensenada</text>
+    </g><g class="station-group" data-station="terminal-asia"  aria-label="→ Asia">
+      <circle class="station-dot" cx="95" cy="350" r="6" stroke="#333" stroke-width="2.5" fill="white"/>
+      <text class="station-label hub-label" x="81" y="355" text-anchor="end" font-size="16">Asia</text>
+    </g><g class="station-group" data-station="terminal-europe"  aria-label="→ Europa">
+      <circle class="station-dot" cx="1290" cy="310" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="1304" y="315" text-anchor="start" font-size="14">Europa</text>
+    </g><g class="station-group" data-station="terminal-us-east"  aria-label="→ Costa Este EEUU">
+      <circle class="station-dot" cx="1240" cy="210" r="6" stroke="#333" stroke-width="2" fill="white"/>
+      <text class="station-label" x="1254" y="215" text-anchor="start" font-size="14">Costa Este EEUU</text>
+    </g></g>
+  </g></g>
+  <rect x="28" y="768" width="1384" height="228" rx="12" fill="white" stroke="black"/>
+    <text x="52" y="804" font-size="18" font-weight="700">Corredores / Corridors</text>
+    <text x="502" y="804" font-size="14">9 · Planeado / Planned</text>
+    <text x="952" y="804" font-size="14">10–13 · Marítimos / Maritime</text>
+    <g transform="translate(52 836)">
+      <path d="M0 0H32" stroke="#d40000" stroke-width="6"/>
+      <text x="46" y="5" font-size="15" font-weight="700">1 · Roja / NAFTA Spine</text>
+    </g><g transform="translate(52 866)">
+      <path d="M0 0H32" stroke="#0877c4" stroke-width="6"/>
+      <text x="46" y="5" font-size="15" font-weight="700">2 · Azul / Bajío Express</text>
+    </g><g transform="translate(52 896)">
+      <path d="M0 0H32" stroke="#008750" stroke-width="6"/>
+      <text x="46" y="5" font-size="15" font-weight="700">3 · Verde / Pacific Gateway</text>
+    </g><g transform="translate(52 926)">
+      <path d="M0 0H32" stroke="#f8d400" stroke-width="6"/>
+      <text x="46" y="5" font-size="15" font-weight="700">4 · Amarilla / Gulf Corridor</text>
+    </g><g transform="translate(52 956)">
+      <path d="M0 0H32" stroke="#910095" stroke-width="6"/>
+      <text x="46" y="5" font-size="15" font-weight="700">5 · Morada / Interoceanic</text>
+    </g><g transform="translate(502 836)">
+      <path d="M0 0H32" stroke="#f28b22" stroke-width="6"/>
+      <text x="46" y="5" font-size="15" font-weight="700">6 · Naranja / Western Border</text>
+    </g><g transform="translate(502 866)">
+      <path d="M0 0H32" stroke="#333" stroke-width="8"/>
+      <path d="M0 0H32" stroke="#ffffff" stroke-width="6"/>
+      <text x="46" y="5" font-size="15" font-weight="700">7 · Blanca / El Paso Corridor</text>
+    </g><g transform="translate(502 896)">
+      <path d="M0 0H32" stroke="#75452b" stroke-width="6"/>
+      <text x="46" y="5" font-size="15" font-weight="700">8 · Café / Central Spine</text>
+    </g><g transform="translate(502 926)">
+      <path d="M0 0H32" stroke="#a8a8a8" stroke-width="6" stroke-dasharray="8 5"/>
+      <text x="46" y="5" font-size="15" font-weight="700">9 · Corredor Verde / Green Corridors Guideway</text>
+    </g><g transform="translate(502 956)">
+      <path d="M0 0H32" stroke="#0877c4" stroke-width="6" stroke-dasharray="8 5"/>
+      <text x="46" y="5" font-size="15" font-weight="700">10 · Ruta Pacífico-Asia / Pacific-Asia Express</text>
+    </g><g transform="translate(952 836)">
+      <path d="M0 0H32" stroke="#008750" stroke-width="6" stroke-dasharray="8 5"/>
+      <text x="46" y="5" font-size="15" font-weight="700">11 · Ruta Transpacífica / Transpacific Gateway</text>
+    </g><g transform="translate(952 866)">
+      <path d="M0 0H32" stroke="#75452b" stroke-width="6" stroke-dasharray="8 5"/>
+      <text x="46" y="5" font-size="15" font-weight="700">12 · Ruta Golfo-Europa / Gulf-Europe Line</text>
+    </g><g transform="translate(952 896)">
+      <path d="M0 0H32" stroke="#910095" stroke-width="6" stroke-dasharray="8 5"/>
+      <text x="46" y="5" font-size="15" font-weight="700">13 · Ruta Golfo-EEUU / Gulf-US East Coast</text>
+    </g>
+    <text x="952" y="931" font-size="14">Tamaño por volumen / Size by volume tier</text>
+    <text x="952" y="961" font-size="14">Sin escala / Not to scale · BTS 2025 · v1.0</text>
+</svg>

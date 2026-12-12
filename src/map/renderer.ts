@@ -1,282 +1,59 @@
-import * as d3 from "d3";
-import type { Station, Corridor, MaritimeRoute } from "../types/index.ts";
-import { TOKENS } from "./styles.ts";
-import { computeLabelPlacements } from "./labels.ts";
-import { renderGeoSilhouette } from "./geo-silhouette.ts";
+import type { Language } from "../interactive/copy.ts";
+import { marker, track } from "./geometry.ts";
+import { routes, stations, style } from "./network.ts";
 
-export interface MapData {
-  stations: Station[];
-  corridors: Corridor[];
-  maritime?: MaritimeRoute[];
+export function escapeText(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
-function stationX(s: Station, minX: number): number {
-  return TOKENS.spacing.padding.left + (s.x - minX) * TOKENS.spacing.gridUnit;
-}
+// Both render targets use the same geometry, path outlines, station sizes
+// and labels. Presentation attributes also work in standalone SVG viewers.
+export function renderMap(lang: Language, interactive = false): string {
+  const geo = [
+    [620, 40, lang === "es" ? "EE. UU." : "USA"],
+    [275, 230, "PACÍFICO"],
+    [1165, 375, "GOLFO DE MÉXICO"],
+    [1270, 425, "CARIBE"],
+  ].map(
+    ([x, y, text]) =>
+      `<text x="${x}" y="${y}" class="geo-label" font-size="15" fill="#b0b0b0" letter-spacing="2" text-anchor="middle">${text}</text>`,
+  );
 
-function stationY(s: Station): number {
-  return TOKENS.spacing.padding.top + s.y * TOKENS.spacing.gridUnit;
-}
+  const lines = routes.map((route) => {
+    const { name, width, color, dashed, casing } = style(route);
+    const d = track(route);
+    const label = escapeText(name[lang]);
+    const hit = interactive ? `<path d="${d}" stroke="transparent" stroke-width="16" />` : "";
+    return `<g data-route="${escapeText(route.id)}" aria-label="${label}" class="track">
+      ${interactive ? `<title>${label}</title>` : ""}
+      ${hit}
+      ${casing ? `<path class="route-casing" d="${d}" stroke="#333" stroke-width="${width + 3}"/>` : ""}
+      <path class="route-path" d="${d}" stroke="${color}" stroke-width="${width}"${dashed ? ' stroke-dasharray="8 6"' : ""}/>
+    </g>`;
+  });
 
-export function renderMap(
-  container: HTMLElement | SVGSVGElement,
-  data: MapData,
-): SVGSVGElement {
-  const stationMap = new Map(data.stations.map((s) => [s.id, s]));
-  const maritime = data.maritime || [];
+  const nodes = stations.map((station) => {
+    const { x, y, radius, labelX, labelY, anchor, text } = marker(station, lang);
+    const hub = routes.filter((route) => route.stationIds.includes(station.id)).length > 1;
+    const title = escapeText(lang === "es" ? station.nameEs : station.nameEn);
+    const hit = interactive
+      ? `<title>${title}</title><circle cx="${x}" cy="${y}" r="18" fill="transparent"/>`
+      : "";
+    return `<g class="station-group" data-station="${escapeText(station.id)}" ${interactive ? 'tabindex="0" role="button"' : ""} aria-label="${title}">
+      ${hit}
+      <circle class="station-dot" cx="${x}" cy="${y}" r="${radius}" stroke="#333" stroke-width="${hub ? 2.5 : 2}" fill="white"/>
+      <text class="station-label${hub ? " hub-label" : ""}" x="${labelX}" y="${labelY}" text-anchor="${anchor}" font-size="${hub ? 16 : 14}">${escapeText(text)}</text>
+    </g>`;
+  });
 
-  const minX = Math.min(...data.stations.map((s) => s.x));
-  const maxX = Math.max(...data.stations.map((s) => s.x));
-  const maxY = Math.max(...data.stations.map((s) => s.y));
-  const width =
-    TOKENS.spacing.padding.left + (maxX - minX + 1) * TOKENS.spacing.gridUnit + TOKENS.spacing.padding.right;
-  const height = TOKENS.spacing.padding.top + (maxY + 1) * TOKENS.spacing.gridUnit + TOKENS.spacing.padding.bottom;
-
-  d3.select(container).selectAll("svg").remove();
-
-  const svg = d3
-    .select(container)
-    .append("svg")
-    .attr("xmlns", "http://www.w3.org/2000/svg")
-    .attr("viewBox", `0 0 ${width} ${height}`)
-    .attr("width", width)
-    .attr("height", height)
-    .style("font-family", TOKENS.typography.fontFamily);
-
-  // Background — warm cream
-  svg
-    .append("rect")
-    .attr("width", width)
-    .attr("height", height)
-    .attr("fill", TOKENS.colors.background);
-
-  // Geographic silhouette — faint Mexico outline for spatial context
-  renderGeoSilhouette(svg);
-
-  // Title — Inter bold, centered
-  svg
-    .append("text")
-    .attr("x", width / 2)
-    .attr("y", 32)
-    .attr("text-anchor", "middle")
-    .attr("font-size", TOKENS.typography.sizes.title)
-    .attr("font-weight", TOKENS.typography.weights.bold)
-    .attr("fill", TOKENS.colors.labelColor)
-    .text("Mapa Metropolitano de Comercio de México");
-
-  // Subtitle
-  svg
-    .append("text")
-    .attr("x", width / 2)
-    .attr("y", 56)
-    .attr("text-anchor", "middle")
-    .attr("font-size", TOKENS.typography.sizes.subtitle)
-    .attr("font-weight", TOKENS.typography.weights.regular)
-    .attr("fill", TOKENS.colors.labelSecondary)
-    .text("Mexico Trade Metro Map");
-
-  // Draw corridor lines
-  const linesGroup = svg.append("g").attr("class", "corridors");
-
-  for (const corridor of data.corridors) {
-    const points = corridor.stationIds
-      .map((id) => stationMap.get(id))
-      .filter((s): s is Station => s !== undefined);
-
-    if (points.length < 2) continue;
-
-    const lineGen = d3
-      .line<Station>()
-      .x((s) => stationX(s, minX))
-      .y((s) => stationY(s));
-
-    const color = TOKENS.colors.corridors[corridor.id] || corridor.color;
-    const path = linesGroup
-      .append("path")
-      .datum(points)
-      .attr("d", lineGen)
-      .attr("fill", "none")
-      .attr("stroke", color)
-      .attr("stroke-width", TOKENS.spacing.lineThickness[corridor.lineWeight])
-      .attr("stroke-linecap", "round")
-      .attr("stroke-linejoin", "round")
-      .attr("data-corridor-id", corridor.id);
-
-    if (corridor.lineStyle === "dashed") {
-      path.attr("stroke-dasharray", TOKENS.patterns.dashed);
-    }
-  }
-
-  // Draw maritime routes — dot-dash pattern
-  const maritimeGroup = svg.append("g").attr("class", "maritime-routes");
-
-  for (const route of maritime) {
-    const points = route.stationIds
-      .map((id) => stationMap.get(id))
-      .filter((s): s is Station => s !== undefined);
-
-    if (points.length < 2) continue;
-
-    const lineGen = d3
-      .line<Station>()
-      .x((s) => stationX(s, minX))
-      .y((s) => stationY(s));
-
-    maritimeGroup
-      .append("path")
-      .datum(points)
-      .attr("d", lineGen)
-      .attr("fill", "none")
-      .attr("stroke", TOKENS.colors.maritime[route.id] || route.color)
-      .attr("stroke-width", TOKENS.spacing.lineThickness[route.lineWeight])
-      .attr("stroke-linecap", "round")
-      .attr("stroke-linejoin", "round")
-      .attr("stroke-dasharray", TOKENS.patterns.dotDash)
-      .attr("data-corridor-id", route.id);
-  }
-
-  // Count corridors + maritime per station for interchange detection
-  const routeCountPerStation = new Map<string, number>();
-  for (const c of data.corridors) {
-    for (const sid of c.stationIds) {
-      routeCountPerStation.set(sid, (routeCountPerStation.get(sid) || 0) + 1);
-    }
-  }
-  for (const r of maritime) {
-    for (const sid of r.stationIds) {
-      routeCountPerStation.set(sid, (routeCountPerStation.get(sid) || 0) + 1);
-    }
-  }
-
-  // Draw stations
-  const stationsGroup = svg.append("g").attr("class", "stations");
-
-  for (const station of data.stations) {
-    const cx = stationX(station, minX);
-    const cy = stationY(station);
-    const r = TOKENS.spacing.stationRadius[station.tier] || 6;
-    const routeCount = routeCountPerStation.get(station.id) || 0;
-
-    // Determine primary color from first corridor
-    const corridorsForStation = data.corridors.filter((c) =>
-      c.stationIds.includes(station.id),
-    );
-    const maritimeForStation = maritime.filter((m) =>
-      m.stationIds.includes(station.id),
-    );
-    const allRoutes = [...corridorsForStation, ...maritimeForStation];
-    const primaryColor =
-      allRoutes.length > 0
-        ? TOKENS.colors.corridors[allRoutes[0].id] ||
-          TOKENS.colors.maritime[allRoutes[0].id] ||
-          allRoutes[0].color
-        : TOKENS.colors.stationStroke;
-
-    const g = stationsGroup
-      .append("g")
-      .attr("class", "station")
-      .attr("data-station-id", station.id);
-
-    // Interchange ring for multi-route stations — visually prominent
-    if (routeCount > 1) {
-      const ringGap = TOKENS.spacing.interchangeRingGap;
-      const ringR = routeCount >= 3 ? r + ringGap + 2 : r + ringGap;
-      const ringStroke = routeCount >= 3 ? 2.5 : 2;
-      g.append("circle")
-        .attr("cx", cx)
-        .attr("cy", cy)
-        .attr("r", ringR)
-        .attr("fill", "none")
-        .attr("stroke", "#222")
-        .attr("stroke-width", ringStroke);
-    }
-
-    // Station symbol rendering.
-    // r is already tier-specific from TOKENS.spacing.stationRadius (mega=14, major=9, standard=6).
-    // Multi-element symbols rendered inline for visual detail beyond single token paths.
-    const sw = TOKENS.spacing.stationStrokeWidth;
-
-    if (station.type === "terminal-region") {
-      // Terminal region: rounded rectangle with arrow indicator
-      const s = r * 1.2;
-      g.append("rect")
-        .attr("x", cx - s - 2)
-        .attr("y", cy - s)
-        .attr("width", s * 2 + 4)
-        .attr("height", s * 2)
-        .attr("rx", 4)
-        .attr("fill", TOKENS.colors.stationFill)
-        .attr("stroke", primaryColor)
-        .attr("stroke-width", sw);
-      g.append("path")
-        .attr("d", `M${cx + s * 0.2},${cy - s * 0.4} L${cx + s * 0.7},${cy} L${cx + s * 0.2},${cy + s * 0.4}`)
-        .attr("fill", "none")
-        .attr("stroke", primaryColor)
-        .attr("stroke-width", sw * 0.6)
-        .attr("stroke-linecap", "round")
-        .attr("stroke-linejoin", "round");
-    } else if (station.type === "port") {
-      // Port: diamond shape with wave indicator (Aicher-inspired)
-      const s = r * 1.1;
-      g.append("path")
-        .attr("d", `M${cx},${cy - s} L${cx + s},${cy} L${cx},${cy + s} L${cx - s},${cy} Z`)
-        .attr("fill", TOKENS.colors.stationFill)
-        .attr("stroke", primaryColor)
-        .attr("stroke-width", sw)
-        .attr("stroke-linejoin", "round");
-      g.append("path")
-        .attr("d", `M${cx - s * 0.4},${cy} Q${cx - s * 0.2},${cy - s * 0.25} ${cx},${cy} Q${cx + s * 0.2},${cy + s * 0.25} ${cx + s * 0.4},${cy}`)
-        .attr("fill", "none")
-        .attr("stroke", primaryColor)
-        .attr("stroke-width", sw * 0.48)
-        .attr("stroke-linecap", "round");
-    } else if (station.type === "border-crossing") {
-      // Border crossing: diamond with gate line (customs gate)
-      const s = r;
-      g.append("path")
-        .attr("d", `M${cx},${cy - s} L${cx + s},${cy} L${cx},${cy + s} L${cx - s},${cy} Z`)
-        .attr("fill", TOKENS.colors.stationFill)
-        .attr("stroke", primaryColor)
-        .attr("stroke-width", sw)
-        .attr("stroke-linejoin", "miter");
-      g.append("line")
-        .attr("x1", cx - s * 0.5)
-        .attr("y1", cy)
-        .attr("x2", cx + s * 0.5)
-        .attr("y2", cy)
-        .attr("stroke", primaryColor)
-        .attr("stroke-width", sw * 0.6);
-    } else {
-      // City: filled circle (universal metro convention)
-      g.append("circle")
-        .attr("cx", cx)
-        .attr("cy", cy)
-        .attr("r", r)
-        .attr("fill", TOKENS.colors.stationFill)
-        .attr("stroke", primaryColor)
-        .attr("stroke-width", sw);
-    }
-
-  }
-
-  // Label placement using collision-avoidance engine
-  const labelPlacements = computeLabelPlacements(data.stations, TOKENS, TOKENS.spacing.gridUnit, minX);
-  const labelMap = new Map(labelPlacements.map((lp) => [lp.stationId, lp]));
-
-  for (const station of data.stations) {
-    const g = stationsGroup.select(`g[data-station-id="${station.id}"]`);
-    const placement = labelMap.get(station.id);
-    if (!placement) continue;
-
-    g.append("text")
-      .attr("x", placement.x)
-      .attr("y", placement.y)
-      .attr("text-anchor", placement.anchor)
-      .attr("font-size", placement.fontSize)
-      .attr("font-weight", placement.fontWeight)
-      .attr("fill", TOKENS.colors.labelColor)
-      .text(placement.labelText);
-  }
-
-  return svg.node() as SVGSVGElement;
+  return `<g id="network" font-weight="700" fill="#080808">
+    ${geo.join("")}
+    <g id="routes-layer" fill="none" stroke-linecap="round" stroke-linejoin="round">${lines.join("")}</g>
+    <g id="stations-layer">${nodes.join("")}</g>
+  </g>`;
 }
